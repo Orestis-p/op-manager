@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="h3 page-title mb-0">Order #{{ order.id }}</h1>
+    <p class="text-muted mt-2 mb-0">
+        Created at: {{ order.created_at.strftime("%Y-%m-%d %H:%M") }}
+    </p>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2 class="h5 mb-3">Order Items</h2>
+
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Unit Price</th>
+                        <th>Quantity</th>
+                        <th>Line Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order.items %}
+                        <tr>
+                            <td>{{ item.product.name }}</td>
+                            <td>€{{ item.unit_price }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>€{{ item.unit_price * item.quantity }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-4 text-end">
+            <h4>Total: €{{ order.total_amount }}</h4>
+        </div>
+
+        <div class="mt-3">
+            <a href="/orders" class="btn btn-secondary">Back to Orders</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

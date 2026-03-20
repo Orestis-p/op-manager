@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="h3 page-title mb-0">Create Order</h1>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        {% if error %}
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="post" action="/orders/new">
+            <p class="text-muted">
+                Enter quantities for the products you want to include in this order.
+            </p>
+
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Available Stock</th>
+                            <th>Quantity to Order</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                            <tr>
+                                <td>
+                                    {{ product.name }}
+                                    <input type="hidden" name="product_id" value="{{ product.id }}">
+                                </td>
+                                <td>{{ product.category.name }}</td>
+                                <td>€{{ product.price }}</td>
+                                <td>{{ product.stock_quantity }}</td>
+                                <td style="max-width: 140px;">
+                                    <input
+                                        type="number"
+                                        name="quantity"
+                                        class="form-control"
+                                        min="0"
+                                        value="0"
+                                    >
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Place Order</button>
+                <a href="/orders" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
